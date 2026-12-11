@@ -1,5 +1,8 @@
 # api
 
+Authentication tokens are saved locally after successful login/OTP verification.
+Protected profile requests use the saved token; no token is committed to source.
+
 A new Flutter project.
 
 ## Getting Started

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:api/api_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
@@ -23,12 +24,7 @@ class _GetMyProfileState extends State<GetMyProfile> {
         'https://api.pujapathsanskar.com/api/users/profile',
       );
 
-      final response = await http.get(
-        url,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      );
+      final response = await http.get(url, headers: await authHeaders());
       final data = jsonDecode(response.body);
 
       const encoder = JsonEncoder.withIndent(' ');
